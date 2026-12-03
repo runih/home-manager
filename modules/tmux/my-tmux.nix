@@ -10,7 +10,31 @@ let
     mkdir -p $out
     cp -r ${my-tmux-config}/. $out/
     chmod -R u+w $out/
+    cat > $out/rename-window.sh << 'EOF'
+#!/bin/bash
+read -p "Window Name: " WINDOW_NAME
+if [[ -n "$WINDOW_NAME" ]]; then
+  tmux rename-window "$WINDOW_NAME"
+fi
+EOF
+    chmod +x $out/rename-window.sh
+
+    cat > $out/rename-session.sh << 'EOF'
+#!/bin/bash
+read -p "Session Name: " SESSION_NAME
+if [[ -n "$SESSION_NAME" ]]; then
+  tmux rename-session "$SESSION_NAME"
+fi
+EOF
+    chmod +x $out/rename-session.sh
+
     cat >> $out/tmux.conf << 'EOF'
+
+# Popup-style window/session rename, matching the bind-key N new-session popup.
+if-shell '[ $(echo "$(tmux -V | sed "s/^tmux \([0-9.]*\).*/\1/") >= 3.2" | bc) -eq 1 ]' \
+  'bind-key R { display-popup -h 3 -E "~/.config/tmux/rename-window.sh" }'
+if-shell '[ $(echo "$(tmux -V | sed "s/^tmux \([0-9.]*\).*/\1/") >= 3.2" | bc) -eq 1 ]' \
+  'bind-key S { display-popup -h 3 -E "~/.config/tmux/rename-session.sh" }'
 
 # Terminal window title and tmux window name: relay whatever title the
 # running program sets (e.g. Claude Code's animated status), falling back
