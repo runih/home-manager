@@ -126,6 +126,7 @@ in
     cursor-style = block
     adjust-cursor-height = 50%
     font-family = "Iosevka Nerd Font Propo"
+    font-style = Light
     font-size = 14
     keybind = global:shift+cmd+space=toggle_quick_terminal
     keybind = global:shift+ctrl+r=reload_config

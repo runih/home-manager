@@ -80,8 +80,10 @@
       cursor-style-blink = true
       adjust-cursor-height = 30%
       font-family = "Iosevka Nerd Font Propo"
+      font-style = Light
       font-size = 18
       keybind = global:shift+cmd+space=toggle_quick_terminal
+      keybind = shift+ctrl+r=reload_config
       '';
     };
 
